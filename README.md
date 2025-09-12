@@ -49,7 +49,7 @@ In contrast, the structural features told a different story:
 
 **Key Findings:**
 * A title's positive or negative **sentiment is not a factor** in its performance.
-* A simple structural cue—the **presence of an exclamation mark—is clearly associated** with top-tier videos.
+* A simple structural cue, the **presence of an exclamation mark, is clearly associated** with top-tier videos.
 * The use of **ALL CAPS is more nuanced**. Success is not achieved by simply using more capitalization but by being stylistically unconventional (either very high or very low).
 
 ---
