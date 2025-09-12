@@ -79,6 +79,24 @@ The main takeaway is that the clickbait of 5-Minute Crafts is a game of visual d
 ---
 ## Code
 
-The full analysis is documented in the accompanying Jupyter Notebook, available at the following link:
+The full analysis is documented in the accompanying Jupyter Notebook, available in this repository. Please see the accompanying detailed tree structure for navigation:
 
-[Link to GitHub/Kaggle Notebook Here]
+5-Minute-Crafts-Decoding-the-Clickbait-Strategy
+
+├── `img/` - all visualizations generated during the analysis
+
+│   ├── `correlation_heatmap.png` - shows the linear relationships between key numerical features
+
+│   ├── `exclamation_indicator_barplot.png` - compares the proportion of videos using exclamation marks across performance tiers
+
+│   ├── `pairplot.png` - displays pairwise relationships for a curated set of features to spot complex patterns
+
+│   ├── `title_sentiment_boxplot.png` - compares the distribution of title sentiment scores across performance tiers
+
+│   └── `uppercase_ratio_boxplot.png` - compares the distribution of title sentiment scores across performance tiers
+
+├── `5-Minute Crafts.csv` - the raw dataset used for this analysis, containing metadata from the 5-Minute Crafts YouTube channel
+
+├── `project-notebook.ipynb` - the main Jupyter Notebook that contains all Python code for data cleaning, feature engineering, exploratory data analysis, and visualization.
+
+└── `README.md` - this documentation, explaining the project's goals, methodology, findings, and repository structure.
