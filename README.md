@@ -1,88 +1,84 @@
-# 5-Minute Crafts: Video Views — Visualization Report
+# **5-Minute Crafts: Decoding the Clickbait Strategy**
 
-## Visual analysis of view and engagement patterns in 5-Minute Crafts videos
+This project is an analysis of the prolific YouTube channel, [5-Minute Crafts](https://www.youtube.com/@5MinuteCraftsYouTube), a DIY-style YouTube channel that features compilations of various crafts, life hacks, and experiments. It has drawn attention for its bizarre and often nonsensical content but is particularly notorious for its use of [**clickbait**](https://en.wikipedia.org/wiki/Clickbait) to gain astronomical viewership. However, the term "clickbait" itself is broad and can describe various stylistic and emotional strategies.
 
----
+The problem this analysis seeks to solve is to move beyond the generic label of "clickbait" and identify which specific titling strategies are actually effective for this channel. This leads to our central research question:
 
-### Introduction
-
-The goal of this report is to analyze engagement patterns in the YouTube channel **5-Minute Crafts**, with a focus on whether video title features correlate with view counts. In this initial phase, we focus on **feature correlations** through a heatmap.
-
-Key question:  
-- Which video features have the strongest relationship to viewership?
+**Is the success of 5-Minute Crafts' videos driven more by *structural* title cues (like formatting and punctuation) or by *emotional* cues (like sentiment ratings)?**
 
 ---
+## Introducing the Data
 
-### Introducing the data
-
-**Source**  
-- Kaggle dataset: ["5-Minute Crafts: Video Clickbait Titles?"](https://www.kaggle.com/datasets/shivamb/5minute-crafts-video-views-dataset)
-
-**Content**  
-- 4978 videos from the 5-Minute Crafts channel  
-- Columns include:  
-  - `video_id`, `title`  
-  - `active_since_days`, `duration_seconds`, `total_views`  
-  - Title features: `num_chars`, `num_words`, `num_punctuation`, `num_words_uppercase`, `num_stopwords`, `title_sentiment`  
-- **Feature engineering** added: normalized views (`views_per_day`, `views_per_second`), title ratios (`uppercase_ratio`, `punctuation_per_word`), sentiment buckets, and outlier flags.
+* **Source**: The data was sourced from the ["5-Minute Crafts: Video Clickbait Titles?" Kaggle dataset](https://www.kaggle.com/datasets/datasnaek/5-minute-crafts-video-clickbait-titles).
+* **Content**: The dataset contains metadata for 4,978 videos from the channel.
+* **Key Features**: For this analysis, we focused on the following features:
+    * **Identifiers**: `video_id`, `title`
+    * **Video Fundamentals**: `active_since_days` (age), `duration_seconds` (length).
+    * **Performance Metric**: `total_views` (raw view count).
+    * **Structural Cues**: Raw data used to analyze title structure, such as `num_words`, `num_words_uppercase`, and `num_punctuation`.
+    * **Emotional Cue**: `title_sentiment`, a pre-calculated score representing the title's emotional tone.
 
 ---
+## Preparing the Data
 
-### Pre-processing
+To ensure a fair and accurate analysis, several data preparation and feature engineering steps were performed:
 
-1. **Load and inspect.** Verified dataset size (4978 videos), no missing values.  
-2. **Cleanup.** Confirmed uniqueness of `video_id`, removed no duplicates.  
-3. **Feature engineering.** Created normalized metrics and ratios to make comparisons fair across time and video length.  
-4. **Reorganization.** Grouped columns into categories (ID, time, video, title, performance, sentiment).  
-
----
-
-### Data Understanding and Visualization
-
-#### Correlation Heatmap
-
-<img src="heatmap.png" width="700" height="450" alt="heatmap">
-
-**What it shows:**  
-Pairwise correlations across numerical features, including video age, duration, view metrics, title structure, and sentiment.  
-
-**Why it matters:**  
-The heatmap highlights which features cluster together and which directly associate with views. This is crucial for identifying signals of potential clickbait or structural effects.  
-
-**Insights (to be filled in):**  
-- Duration and views_per_second relationship  
-- Title length vs. efficiency measures  
-- Sentiment vs. performance (weak correlation)  
-
-**Takeaway:**  
-Normalized engagement features (views_per_day, views_per_word) explain more variation in performance than raw totals. Title sentiment shows minimal direct correlation, while structural markers (length, ratios) group together but are secondary to exposure-based metrics.
+* **Normalized Performance (`views_per_day`)**: Raw view counts are misleading, as older videos have had more time to accumulate views. We created `views_per_day` (`total_views` / `active_since_days`) to create a standardized metric for a video's daily performance.
+* **Log Transformations**: Viewership and duration data are often heavily skewed by extreme values (viral hits). We applied a log transformation to manage this skew, which helps make underlying patterns more visible in visualizations.
+* **Ratio Features**: To measure stylistic choices, we created features like `uppercase_ratio`. This measures the *proportion* of a title that is capitalized, making the metric independent of title length.
+* **Categorical Tiers**: We grouped videos into 'Bottom', 'Mid', and 'Top' performers using their `views_per_day` score. This allows for a direct comparison between the most and least successful videos.
 
 ---
+## Visualizing and Understanding the Data
 
-### Storytelling
+Our visual analysis began with a high-level overview and progressively drilled down to answer our key question.
 
-1. **Hook.** The correlation heatmap reveals which title and video attributes truly connect to performance.  
-2. **Evidence.** Normalized measures are more predictive than raw counts.  
-3. **Counterpoint.** Sentiment and some stylistic cues appear weakly related to performance.  
-4. **Final takeaway.** Exposure time and efficiency metrics explain far more about viewership than sentiment.  
+![Correlation Heatmap](./img/correlation_heatmap.png)
+![Pairplot](./img/pairplot.png)
+
+An initial correlation heatmap and pairplot revealed a surprising insight: **no single title feature had a strong, simple relationship with video performance**. This finding prompted a deeper, more targeted comparison between our performance tiers.
+
+![Title Sentiment Boxplot](./img/title_sentiment_boxplot.png)
+
+When comparing sentiment across performance tiers, the distributions were nearly identical. This provided strong evidence that a title's emotional tone has little to no effect on viewership.
+
+In contrast, the structural features told a different story:
+
+![Uppercase Ratio Boxplot](./img/uppercase_ratio_boxplot.png)
+![Exclamation Indicator Barplot](./img/exclamation_indicator_barplot.png)
+
+**Key Findings:**
+* A title's positive or negative **sentiment is not a factor** in its performance.
+* A simple structural cue—the **presence of an exclamation mark—is clearly associated** with top-tier videos.
+* The use of **ALL CAPS is more nuanced**. Success is not achieved by simply using more capitalization but by being stylistically unconventional (either very high or very low).
 
 ---
+## Storytelling
 
-### Impact and Ethics
+We began by asking if the emotional tone of a title was the key to 5-Minute Crafts' success. The data quickly and consistently answered with a definitive **no**.
 
-- **Harms.** Emphasizing clickbait-like markers (digits, punctuation) may encourage manipulative content strategies.  
-- **Missing factors.** Thumbnails, algorithm placement, and audience demographics are not included.  
-- **Broader impact.** This analysis may guide both creators and platforms in balancing authentic engagement against shallow optimization.  
+The real story lies in the structure of the titles. Our analysis shows that the channel’s effective clickbait strategy relies on stylistic, attention-grabbing elements rather than emotional manipulation.
+* **Direct tactics work**: A simple action like adding an exclamation mark is a reliable indicator of a top-performing video.
+* **Being unconventional works**: Top-performing videos don't follow a single rule for capitalization. Instead, they stand out by being different—either shouting with ALL CAPS or using a surprisingly minimalist approach.
 
----
-
-### References  
-
-- Kaggle Dataset: ["5-Minute Crafts: Video Clickbait Titles?"](https://www.kaggle.com/datasets/shivamb/5minute-crafts-video-views-dataset)  
-- Seaborn, Pandas, Matplotlib documentation  
+The main takeaway is that the clickbait of 5-Minute Crafts is a game of visual distinction, not emotional resonance.
 
 ---
+## Impact and Limitations
 
-### Code  
+* **Potential Risks**: The finding that formulaic, low-effort structural tactics are effective could encourage creators to prioritize shallow optimization over creativity, potentially leading to more homogenous content across platforms.
+* **Limitations**: This analysis is strictly limited to title metadata. The most powerful factors driving viewership, such as **thumbnails, video topics, and the YouTube recommendation algorithm**, are not included in this dataset and likely have a far greater impact.
 
-Notebook available. Key visualization: correlation heatmap using Seaborn.  
+---
+## References
+
+* **Dataset**: [Kaggle - "5-Minute Crafts: Video Clickbait Titles?"](https://www.kaggle.com/datasets/datasnaek/5-minute-crafts-video-clickbait-titles)
+* **Tools**: Python with Pandas, NumPy, Matplotlib, and Seaborn. See `requirements.txt` for setup.
+* **Definitions**: [Clickbait on Wikipedia](https://en.wikipedia.org/wiki/Clickbait)
+
+---
+## Code
+
+The full analysis is documented in the accompanying Jupyter Notebook, available at the following link:
+
+[Link to GitHub/Kaggle Notebook Here]
